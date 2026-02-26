@@ -377,7 +377,7 @@ class Paths
 		var xml:String = modsXml(key);
 		if(FileSystem.exists(xml)) xmlExists = true;
 
-		return FlxAtlasFrames.fromSparrow(imageLoaded, (xmlExists ? File.getContent(xml) : File.getContent(getPath(Language.getFileTranslation('images/$key') + '.xml', TEXT, parentFolder)))));
+		return FlxAtlasFrames.fromSparrow(imageLoaded, (xmlExists ? File.getContent(xml) : File.getContent(getPath(Language.getFileTranslation('images/$key') + '.xml', TEXT, parentFolder))));
 		#else
 		return FlxAtlasFrames.fromSparrow(imageLoaded, File.getContent(getPath(Language.getFileTranslation('images/$key') + '.xml', TEXT, parentFolder)));
 		#end
