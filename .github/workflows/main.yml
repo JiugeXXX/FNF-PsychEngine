@@ -72,12 +72,17 @@ jobs:
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
       - name: Compile
-        run: haxelib run lime build windows --app-version="4.0.0-${{ github.run_id}}"  -D officialBuild
+        run: haxelib run lime build windows --app-version="4.0.0-${{ github.run_id}}" -D officialBuild --haxe-flag "-xml classes.xml"
       - name: Publish Artifact
         uses: actions/upload-artifact@v4.3.4
         with:
           name: windowsBuild
           path: export/release/windows/bin
+      - name: Upload class list XML
+        uses: actions/upload-artifact@v4.3.4
+        with:
+          name: classes-xml
+          path: classes.xml
   buildMac:
     runs-on: macos-15
 
